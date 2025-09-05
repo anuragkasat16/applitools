@@ -10,6 +10,10 @@ You could also copy-paste this module into your own test project to provide Appl
 
 import os
 import pytest
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 from applitools.selenium import *
 from applitools.selenium.runner import EyesRunner
@@ -47,7 +51,7 @@ def headless():
   Uses headless mode for Continuous Integration (CI) execution.
   Uses headed mode for local development.
   """
-  h = os.getenv('HEADLESS', default='false')
+  h = os.getenv('HEADLESS', default='False')
   return h.lower() == 'true'
 
 
